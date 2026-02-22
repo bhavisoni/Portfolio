@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Portfolio</title>
+    <meta
+      name="description"
+      content="Modern personal portfolio built with HTML5 and Tailwind CSS"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sora: ['Sora', 'sans-serif'],
+            },
+            colors: {
+              canvas: '#f6f4ef',
+              ink: '#161616',
+              clay: '#cc6f4a',
+              moss: '#3b5f4a',
+              sky: '#7aa8a1',
+            },
+            boxShadow: {
+              soft: '0 20px 60px rgba(22,22,22,0.08)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --grain: radial-gradient(circle at 1px 1px, rgba(22, 22, 22, 0.06) 1px, transparent 0);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Sora', sans-serif;
+        background:
+          linear-gradient(130deg, #f6f4ef 0%, #f0ebe1 60%, #e7efe9 100%);
+      }
+
+      .grain-overlay {
+        background-image: var(--grain);
+        background-size: 12px 12px;
+        opacity: 0.22;
+      }
+
+      .reveal {
+        animation: fade-up 0.8s ease both;
+      }
+
+      .reveal-delay {
+        animation: fade-up 0.8s ease 0.15s both;
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body class="text-ink antialiased">
+    <div class="fixed inset-0 pointer-events-none grain-overlay"></div>
+
+    <header class="sticky top-0 z-30 backdrop-blur bg-canvas/75 border-b border-black/5">
+      <nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+        <a href="#home" class="font-extrabold tracking-tight text-lg">Bhavi.</a>
+        <ul class="hidden sm:flex items-center gap-6 text-sm font-medium">
+          <li><a class="hover:text-clay transition-colors" href="#about">About</a></li>
+          <li><a class="hover:text-clay transition-colors" href="#work">Work</a></li>
+          <li><a class="hover:text-clay transition-colors" href="#skills">Skills</a></li>
+          <li><a class="hover:text-clay transition-colors" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="home" class="relative">
+      <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div class="grid gap-10 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7">
+            <p class="reveal inline-flex items-center rounded-full border border-black/10 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              Creative Developer
+            </p>
+            <h1 class="reveal-delay mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+              Building clean, human-centered digital experiences.
+            </h1>
+            <p class="mt-6 max-w-2xl text-base sm:text-lg text-black/70 leading-relaxed">
+              I design and build websites that are fast, expressive, and easy to use.
+              My focus is thoughtful design, practical code, and meaningful user journeys.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#work"
+                class="rounded-full bg-ink text-canvas px-6 py-3 text-sm font-semibold hover:bg-black transition-colors"
+              >
+                View Projects
+              </a>
+              <a
+                href="#contact"
+                class="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold hover:bg-white/70 transition-colors"
+              >
+                Let’s Talk
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl border border-black/10 bg-white/80 p-6 shadow-soft overflow-hidden">
+              <div class="absolute -top-12 -right-8 h-40 w-40 rounded-full bg-clay/20 blur-2xl"></div>
+              <div class="absolute -bottom-12 -left-8 h-40 w-40 rounded-full bg-sky/20 blur-2xl"></div>
+
+              <div class="relative space-y-4">
+                <div class="rounded-2xl bg-canvas p-4 border border-black/5">
+                  <p class="text-xs uppercase tracking-wider text-black/60">Current Role</p>
+                  <p class="mt-1 font-semibold">Frontend Developer</p>
+                </div>
+                <div class="rounded-2xl bg-canvas p-4 border border-black/5">
+                  <p class="text-xs uppercase tracking-wider text-black/60">Location</p>
+                  <p class="mt-1 font-semibold">Ahmedabad, India</p>
+                </div>
+                <div class="rounded-2xl bg-canvas p-4 border border-black/5">
+                  <p class="text-xs uppercase tracking-wider text-black/60">Focus</p>
+                  <p class="mt-1 font-semibold">UI Engineering, Accessibility, Performance</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="rounded-3xl bg-white/75 border border-black/10 p-6 sm:p-10 shadow-soft">
+          <h2 class="text-2xl sm:text-3xl font-bold">About Me</h2>
+          <p class="mt-4 max-w-3xl text-black/70 leading-relaxed">
+            I’m a developer who enjoys turning ideas into polished websites with strong visual identity.
+            I blend design thinking with practical frontend engineering to ship products that feel modern,
+            simple, and intentional.
+          </p>
+        </div>
+      </section>
+
+      <section id="work" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="text-2xl sm:text-3xl font-bold">Selected Work</h2>
+          <span class="text-sm text-black/60">Recent Projects</span>
+        </div>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          <article class="group rounded-3xl border border-black/10 bg-white/80 p-6 shadow-soft hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-xs font-semibold uppercase tracking-widest text-moss">E-commerce</p>
+            <h3 class="mt-2 text-xl font-semibold">Loom & Clay Storefront</h3>
+            <p class="mt-3 text-sm text-black/70">
+              A minimalist fashion storefront focused on product storytelling and fast checkout flow.
+            </p>
+            <a href="#" class="mt-5 inline-block text-sm font-semibold text-clay">Case Study</a>
+          </article>
+
+          <article class="group rounded-3xl border border-black/10 bg-white/80 p-6 shadow-soft hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-xs font-semibold uppercase tracking-widest text-moss">SaaS</p>
+            <h3 class="mt-2 text-xl font-semibold">Signalboard Analytics</h3>
+            <p class="mt-3 text-sm text-black/70">
+              Dashboard redesign with clear data hierarchy and reusable component system.
+            </p>
+            <a href="#" class="mt-5 inline-block text-sm font-semibold text-clay">Case Study</a>
+          </article>
+
+          <article class="group rounded-3xl border border-black/10 bg-white/80 p-6 shadow-soft hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-xs font-semibold uppercase tracking-widest text-moss">Brand Site</p>
+            <h3 class="mt-2 text-xl font-semibold">Northline Studio</h3>
+            <p class="mt-3 text-sm text-black/70">
+              Editorial-inspired portfolio site balancing expressive layout with readability.
+            </p>
+            <a href="#" class="mt-5 inline-block text-sm font-semibold text-clay">Case Study</a>
+          </article>
+
+          <article class="group rounded-3xl border border-black/10 bg-white/80 p-6 shadow-soft hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-xs font-semibold uppercase tracking-widest text-moss">Web App</p>
+            <h3 class="mt-2 text-xl font-semibold">Pulse Habit Tracker</h3>
+            <p class="mt-3 text-sm text-black/70">
+              Mobile-first productivity app interface with frictionless onboarding experience.
+            </p>
+            <a href="#" class="mt-5 inline-block text-sm font-semibold text-clay">Case Study</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <div class="rounded-3xl border border-black/10 bg-white/75 p-6 sm:p-10 shadow-soft">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 class="text-2xl sm:text-3xl font-bold">Skills & Expertise</h2>
+            <p class="text-sm text-black/60">Modern frontend toolkit</p>
+          </div>
+
+          <div class="mt-8 grid gap-5 lg:grid-cols-3">
+            <article class="rounded-2xl border border-black/10 bg-canvas p-5">
+              <p class="text-xs font-semibold uppercase tracking-widest text-moss">Frontend</p>
+              <h3 class="mt-2 text-lg font-semibold">UI Development</h3>
+              <p class="mt-2 text-sm text-black/70">Building responsive, accessible interfaces with clean component structures.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="rounded-full border border-black/10 px-3 py-1">HTML5</span>
+                <span class="rounded-full border border-black/10 px-3 py-1">Tailwind CSS</span>
+                <span class="rounded-full border border-black/10 px-3 py-1">JavaScript</span>
+              </div>
+            </article>
+
+            <article class="rounded-2xl border border-black/10 bg-canvas p-5">
+              <p class="text-xs font-semibold uppercase tracking-widest text-moss">UX</p>
+              <h3 class="mt-2 text-lg font-semibold">Design Thinking</h3>
+              <p class="mt-2 text-sm text-black/70">Turning ideas into intuitive layouts with strong hierarchy and visual clarity.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="rounded-full border border-black/10 px-3 py-1">Wireframing</span>
+                <span class="rounded-full border border-black/10 px-3 py-1">Responsive Design</span>
+                <span class="rounded-full border border-black/10 px-3 py-1">Accessibility</span>
+              </div>
+            </article>
+
+            <article class="rounded-2xl border border-black/10 bg-canvas p-5">
+              <p class="text-xs font-semibold uppercase tracking-widest text-moss">Quality</p>
+              <h3 class="mt-2 text-lg font-semibold">Performance Focus</h3>
+              <p class="mt-2 text-sm text-black/70">Fast loading pages and optimized user flows for better product outcomes.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="rounded-full border border-black/10 px-3 py-1">Core Web Vitals</span>
+                <span class="rounded-full border border-black/10 px-3 py-1">SEO Basics</span>
+                <span class="rounded-full border border-black/10 px-3 py-1">Optimization</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+              <div class="flex items-center justify-between text-sm font-semibold">
+                <span>HTML5 & Semantic Structure</span>
+                <span>95%</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-black/10">
+                <div class="h-2 w-[95%] rounded-full bg-moss"></div>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+              <div class="flex items-center justify-between text-sm font-semibold">
+                <span>Tailwind CSS & Responsive UI</span>
+                <span>92%</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-black/10">
+                <div class="h-2 w-[92%] rounded-full bg-clay"></div>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+              <div class="flex items-center justify-between text-sm font-semibold">
+                <span>JavaScript Interaction</span>
+                <span>86%</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-black/10">
+                <div class="h-2 w-[86%] rounded-full bg-sky"></div>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+              <div class="flex items-center justify-between text-sm font-semibold">
+                <span>Performance & Accessibility</span>
+                <span>90%</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-black/10">
+                <div class="h-2 w-[90%] rounded-full bg-ink"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-16 pb-24">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-5 rounded-3xl bg-ink text-canvas p-8 sm:p-10 shadow-soft">
+            <p class="inline-flex rounded-full border border-canvas/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              Contact Bhavi Soni
+            </p>
+            <h2 class="mt-4 text-2xl sm:text-3xl font-bold leading-tight">Let’s build your next modern website.</h2>
+            <p class="mt-4 text-canvas/80">
+              Share your requirements and timeline. I will reply with a clear plan for your project.
+            </p>
+            <div class="mt-8 space-y-3">
+              <a
+                href="mailto:sonibhavi769@gmail.com"
+                class="block rounded-2xl bg-canvas text-ink px-4 py-3 text-sm font-semibold hover:bg-white transition-colors"
+              >
+                sonibhavi769@gmail.com
+              </a>
+              <a
+                href="tel:+919636470503"
+                class="block rounded-2xl border border-canvas/35 px-4 py-3 text-sm font-semibold hover:bg-white/10 transition-colors"
+              >
+                +91 96364 70503
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-3xl border border-black/10 bg-white/85 p-6 sm:p-8 shadow-soft">
+            <h3 class="text-2xl font-bold">Project Inquiry</h3>
+            <p class="mt-2 text-sm text-black/65">Fill out this form and send your message directly.</p>
+
+            <form class="mt-6 grid gap-4" action="mailto:sonibhavi769@gmail.com" method="post" enctype="text/plain">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-sm font-medium">
+                  Name
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    class="mt-2 w-full rounded-xl border border-black/15 bg-canvas px-4 py-3 text-sm outline-none focus:border-clay"
+                    placeholder="Your full name"
+                  />
+                </label>
+
+                <label class="block text-sm font-medium">
+                  Email
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    class="mt-2 w-full rounded-xl border border-black/15 bg-canvas px-4 py-3 text-sm outline-none focus:border-clay"
+                    placeholder="you@example.com"
+                  />
+                </label>
+              </div>
+
+              <label class="block text-sm font-medium">
+                Subject
+                <input
+                  type="text"
+                  name="subject"
+                  class="mt-2 w-full rounded-xl border border-black/15 bg-canvas px-4 py-3 text-sm outline-none focus:border-clay"
+                  placeholder="Website design / Landing page / Portfolio"
+                />
+              </label>
+
+              <label class="block text-sm font-medium">
+                Message
+                <textarea
+                  name="message"
+                  rows="5"
+                  required
+                  class="mt-2 w-full rounded-xl border border-black/15 bg-canvas px-4 py-3 text-sm outline-none focus:border-clay"
+                  placeholder="Tell me about your project..."
+                ></textarea>
+              </label>
+
+              <button
+                type="submit"
+                class="mt-2 inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas hover:bg-black transition-colors"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-black/10 bg-canvas/90">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p class="text-lg font-bold tracking-tight">Bhavi Soni</p>
+            <p class="mt-2 text-sm text-black/65">Frontend developer crafting modern and clean web experiences.</p>
+            <p class="mt-4 text-xs uppercase tracking-widest text-black/50">Available for freelance work</p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-widest font-semibold text-black/60">Quick Links</p>
+            <a href="#about" class="mt-2 block text-sm font-medium hover:text-clay transition-colors">About</a>
+            <a href="#work" class="mt-1 block text-sm font-medium hover:text-clay transition-colors">Projects</a>
+            <a href="#skills" class="mt-1 block text-sm font-medium hover:text-clay transition-colors">Skills</a>
+            <a href="#contact" class="mt-1 block text-sm font-medium hover:text-clay transition-colors">Contact</a>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-widest font-semibold text-black/60">Contact</p>
+            <a href="mailto:sonibhavi769@gmail.com" class="mt-2 block text-sm font-medium hover:text-clay transition-colors">sonibhavi769@gmail.com</a>
+            <a href="tel:+919636470503" class="mt-1 block text-sm font-medium hover:text-clay transition-colors">+91 96364 70503</a>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-widest font-semibold text-black/60">Social</p>
+            <a href="#" class="mt-2 block text-sm font-medium hover:text-clay transition-colors">LinkedIn</a>
+            <a href="#" class="mt-1 block text-sm font-medium hover:text-clay transition-colors">GitHub</a>
+            <a href="#" class="mt-1 block text-sm font-medium hover:text-clay transition-colors">Instagram</a>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-black/10 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-black/55">
+          <p>&copy; <span id="year"></span> Bhavi Soni</p>
+          <p>Designed and built with modern HTML5 + Tailwind CSS</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
